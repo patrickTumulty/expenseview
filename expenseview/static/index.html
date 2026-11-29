@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExpenseView</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>ExpenseView</h1>
+    <span id="today-label" class="muted"></span>
+  </header>
+
+  <main>
+    <section class="cards">
+      <article class="card">
+        <h2>Bank balance</h2>
+        <form id="balance-form" class="balance-form">
+          <span class="currency-prefix">$</span>
+          <input id="balance-input" type="text" inputmode="decimal" autocomplete="off" aria-label="Bank balance">
+          <button type="submit">Update</button>
+        </form>
+        <p id="balance-updated" class="muted small"></p>
+      </article>
+
+      <article class="card">
+        <h2 id="payday-heading">Left until payday</h2>
+        <p id="available-amount" class="big-number"></p>
+        <p id="payday-detail" class="muted small"></p>
+      </article>
+
+      <article class="card">
+        <h2 id="low-point-heading">Lowest point</h2>
+        <p id="low-point-amount" class="big-number"></p>
+        <p id="low-point-detail" class="muted small"></p>
+      </article>
+
+      <article class="card">
+        <h2>Save monthly for yearly bills</h2>
+        <p id="sinking-total" class="big-number"></p>
+        <p id="monthly-totals" class="muted small"></p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <button id="prev-month" class="icon-button" aria-label="Previous month">&#8249;</button>
+        <h2 id="month-label"></h2>
+        <button id="next-month" class="icon-button" aria-label="Next month">&#8250;</button>
+        <button id="this-month" class="link-button">Today</button>
+      </div>
+      <p class="muted small hint">
+        Tick items once they've hit your bank account, then update the balance above.
+        Unticked items are subtracted (or added) in date order to get the running total.
+        Click an amount to change it for just that month.
+      </p>
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th class="col-check">Done</th>
+            <th>Date</th>
+            <th>Item</th>
+            <th class="num">Amount</th>
+            <th class="num">Running total</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+      <p id="ledger-empty" class="muted empty" hidden>Nothing due this month. Add some bills and paychecks below.</p>
+    </section>
+
+    <section class="two-col">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Bills &amp; income</h2>
+          <button id="add-item" class="primary">+ Add</button>
+        </div>
+        <ul id="item-list" class="item-list"></ul>
+        <p id="items-empty" class="muted empty" hidden>No items yet.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Yearly bills</h2>
+        </div>
+        <p class="muted small hint">Setting aside 1/12 of each yearly bill every month means it's covered when it comes due.</p>
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Bill</th>
+              <th>Next due</th>
+              <th class="num">Amount</th>
+              <th class="num">Per month</th>
+            </tr>
+          </thead>
+          <tbody id="sinking-body"></tbody>
+        </table>
+        <p id="sinking-empty" class="muted empty" hidden>No yearly bills yet. Add one with frequency "Yearly".</p>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="item-dialog">
+    <form id="item-form" method="dialog">
+      <h2 id="item-dialog-title">Add item</h2>
+      <div class="segmented" role="radiogroup">
+        <label><input type="radio" name="kind" value="bill" checked> Bill</label>
+        <label><input type="radio" name="kind" value="income"> Income</label>
+      </div>
+      <label>Name
+        <input name="name" required maxlength="100" placeholder="Spectrum">
+      </label>
+      <label>Amount
+        <input name="amount" required inputmode="decimal" placeholder="89.99">
+      </label>
+      <label>How often
+        <select name="frequency">
+          <option value="monthly">Monthly</option>
+          <option value="biweekly">Every 2 weeks</option>
+          <option value="weekly">Weekly</option>
+          <option value="yearly">Yearly</option>
+          <option value="once">One time</option>
+        </select>
+      </label>
+      <label data-for="monthly">Day of month
+        <input name="due_day" type="number" min="1" max="31" placeholder="8">
+      </label>
+      <label data-for="dated">
+        <span id="anchor-label">Date</span>
+        <input name="anchor_date" type="date">
+      </label>
+      <label>Notes
+        <input name="notes" maxlength="500" placeholder="optional">
+      </label>
+      <p id="item-error" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="delete-item" class="danger" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancel-item">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1c2026;
+  --muted: #69707d;
+  --border: #e2e5ea;
+  --accent: #2f6fde;
+  --positive: #1d7f4e;
+  --negative: #c23b32;
+  --warn-bg: #fff4e0;
+  --row-done: #8a909b;
+  --radius: 10px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1d2128;
+    --text: #e6e8ec;
+    --muted: #949bab;
+    --border: #2e333d;
+    --accent: #6b9cf5;
+    --positive: #4cc38a;
+    --negative: #f0736a;
+    --warn-bg: #3a2e18;
+    --row-done: #6b717c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.topbar h1 { margin: 0; font-size: 1.25rem; }
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+h2 { font-size: 0.95rem; margin: 0; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; }
+.hint { margin: 0 0 0.75rem; }
+.empty { text-align: center; padding: 1rem 0; }
+.error { color: var(--negative); margin: 0; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card, .panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+}
+.card h2 { color: var(--muted); font-weight: 500; margin-bottom: 0.4rem; }
+.card p { margin: 0.2rem 0 0; }
+
+.big-number {
+  font-size: 1.75rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.positive { color: var(--positive); }
+.negative { color: var(--negative); }
+
+.balance-form { display: flex; align-items: center; gap: 0.35rem; }
+.balance-form input {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.5rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  padding: 0.15rem 0.35rem;
+}
+.currency-prefix { font-size: 1.5rem; font-weight: 650; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.panel-header h2 { font-size: 1.1rem; flex: 0 0 auto; min-width: 9.5rem; text-align: center; }
+.panel-header h2:first-child { text-align: left; min-width: 0; flex: 1; }
+
+input, select, button {
+  font: inherit;
+  color: inherit;
+}
+input, select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.5rem;
+}
+button {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.danger { color: var(--negative); }
+.icon-button { padding: 0.1rem 0.6rem; font-size: 1.2rem; line-height: 1.2; }
+.link-button { border: none; background: none; color: var(--accent); padding: 0.2rem 0.4rem; }
+
+.ledger { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ledger th, .ledger td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.ledger th { font-size: 0.78rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.ledger .num { text-align: right; }
+.ledger .col-check { width: 3.5rem; text-align: center; }
+.ledger td.col-check input { width: 1.1rem; height: 1.1rem; cursor: pointer; }
+
+.ledger tr.today-marker td {
+  padding: 0;
+  border-bottom: 2px solid var(--accent);
+}
+.ledger tr.done td { color: var(--row-done); }
+.ledger tr.done .item-name { text-decoration: line-through; }
+.ledger tr.overdue { background: var(--warn-bg); }
+.ledger .tag {
+  font-size: 0.7rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+.ledger .income-amount { color: var(--positive); }
+.ledger tr.done .income-amount { color: inherit; }
+
+.amount-button {
+  background: none;
+  border: 1px dashed transparent;
+  padding: 0.1rem 0.3rem;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+.amount-button:hover { border-color: var(--border); }
+.amount-button.overridden { border-bottom-color: var(--accent); }
+.amount-input { width: 7rem; text-align: right; }
+
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.item-list li:hover { background: var(--bg); }
+.item-list .item-main { flex: 1; min-width: 0; }
+.item-list .item-name { font-weight: 550; }
+.item-list .item-amount { font-variant-numeric: tabular-nums; }
+.item-list .group-label {
+  cursor: default;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding-top: 0.9rem;
+}
+.item-list .group-label:hover { background: none; }
+
+dialog {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  width: min(420px, 92vw);
+  padding: 1.25rem;
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.4); }
+#item-form { display: grid; gap: 0.75rem; }
+#item-form h2 { font-size: 1.1rem; }
+#item-form label { display: grid; gap: 0.25rem; font-size: 0.88rem; color: var(--muted); }
+#item-form label input, #item-form label select { color: var(--text); font-size: 1rem; }
+
+.segmented { display: flex; gap: 0.5rem; }
+.segmented label {
+  flex: 1;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem;
+  cursor: pointer;
+  color: var(--text) !important;
+}
+.segmented label:has(input:checked) { border-color: var(--accent); background: var(--bg); }
+
+.dialog-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.spacer { flex: 1; }
+
+@media (max-width: 600px) {
+  main { padding: 0.75rem; }
+  .ledger th, .ledger td { padding: 0.4rem 0.3rem; }
+  .ledger .col-date-weekday { display: none; }
+}
